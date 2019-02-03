@@ -1,0 +1,160 @@
+{
+  "homes": [
+    {
+      "id": 1,
+      "address": "B1 L1 Lancaster Village 1",
+      "city": "Imus, Cavite",
+      "description": "House for sale in Imus, Cavite",
+      "price": 2000000.00,
+      "contactPerson": "Erick Ryan David",
+      "type": "house",
+      "bedrooms": 2,
+      "bathrooms": 2,
+      "floors": 2,
+      "floorArea": 60,
+      "lotArea": 45,
+      "latitude": 14.4064,
+      "longitude": 120.9405,
+      "pictures": [
+        {
+          "original": "https://ap.rdcpix.com/913651266/96bb300a152477ce6324496e6ab64421l-m0xd-w1020_h770_q80.jpg",
+          "thumbnail": "https://ap.rdcpix.com/913651266/96bb300a152477ce6324496e6ab64421l-m0xd-w1020_h770_q80.jpg"
+        },
+        {
+          "original": "https://ap.rdcpix.com/259764103/96bb300a152477ce6324496e6ab64421l-m1xd-w1020_h770_q80.jpg",
+          "thumbnail": "https://ap.rdcpix.com/259764103/96bb300a152477ce6324496e6ab64421l-m1xd-w1020_h770_q80.jpg"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "address": "Azalea Residences, Nichols",
+      "city": "Pasay City",
+      "description": "Best condo in Pasay",
+      "price": 3000000.00,
+      "contactPerson": "John Doe",
+      "type": "condo",
+      "bedrooms": 1,
+      "bathrooms": 1,
+      "floors": 1,
+      "floorArea": 30,
+      "lotArea": 0,
+      "latitude": 14.548752,
+      "longitude": 121.006381,
+      "pictures": [
+        {
+          "original": "https://ap.rdcpix.com/267513272/dbc623fb07abf8893d1a44d84b0bb458l-m0xd-w1020_h770_q80.jpg",
+          "thumbnail": "https://ap.rdcpix.com/267513272/dbc623fb07abf8893d1a44d84b0bb458l-m0xd-w1020_h770_q80.jpg"
+        },
+        {
+          "original": "https://ap.rdcpix.com/97237974/dbc623fb07abf8893d1a44d84b0bb458l-m1xd-w1020_h770_q80.jpg",
+          "thumbnail": "https://ap.rdcpix.com/97237974/dbc623fb07abf8893d1a44d84b0bb458l-m1xd-w1020_h770_q80.jpg"
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "address": "Carnation Residences, Paco",
+      "city": "Manila",
+      "description": "Best condo in Manila",
+      "price": 3200000.00,
+      "contactPerson": "Jane Doe",
+      "type": "condo",
+      "bedrooms": 1,
+      "bathrooms": 1,
+      "floors": 1,
+      "floorArea": 32,
+      "lotArea": 0,
+      "latitude": 14.599401,
+      "longitude": 120.984401,
+      "pictures": [
+        {
+          "original": "https://ap.rdcpix.com/2070951340/d1367f1117f58d9ed584002a4aa5d43al-m3xd-w1020_h770_q80.jpg",
+          "thumbnail": "https://ap.rdcpix.com/2070951340/d1367f1117f58d9ed584002a4aa5d43al-m3xd-w1020_h770_q80.jpg"
+        },
+        {
+          "original": "https://ap.rdcpix.com/246362727/d1367f1117f58d9ed584002a4aa5d43al-m1xd-w1020_h770_q80.jpg",
+          "thumbnail": "https://ap.rdcpix.com/246362727/d1367f1117f58d9ed584002a4aa5d43al-m1xd-w1020_h770_q80.jpg"
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "address": "111 Old Street, Novaliches",
+      "city": "Quezon City",
+      "description": "Ancestral house in QC",
+      "price": 10000000.00,
+      "contactPerson": "Old Guy",
+      "type": "house",
+      "bedrooms": 6,
+      "bathrooms": 2,
+      "floors": 2,
+      "floorArea": 100,
+      "lotArea": 100,
+      "latitude": 14.6760,
+      "longitude": 121.0437,
+      "pictures": [
+        {
+          "original": "https://ap.rdcpix.com/848292840/fa045da9f4e0d680bb0ab63e8d3dde7bl-m0xd-w1020_h770_q80.jpg",
+          "thumbnail": "https://ap.rdcpix.com/848292840/fa045da9f4e0d680bb0ab63e8d3dde7bl-m0xd-w1020_h770_q80.jpg"
+        },
+        {
+          "original": "https://ap.rdcpix.com/1386142759/fa045da9f4e0d680bb0ab63e8d3dde7bl-m1xd-w1020_h770_q80.jpg",
+          "thumbnail": "https://ap.rdcpix.com/1386142759/fa045da9f4e0d680bb0ab63e8d3dde7bl-m1xd-w1020_h770_q80.jpg"
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "address": "B2 L2 Park Infina Village, Olivarez",
+      "city": "Pasay City",
+      "description": "Fully furnished house in Pasay",
+      "price": 4000000.00,
+      "contactPerson": "John Doe",
+      "type": "house",
+      "bedrooms": 3,
+      "bathrooms": 2,
+      "floors": 2,
+      "floorArea": 40,
+      "lotArea": 30,
+      "latitude": 14.531452,
+      "longitude": 120.990000,
+      "pictures": [
+        {
+          "original": "https://ap.rdcpix.com/175225107/81e64471667f65c784ff7e3895a926adl-m0xd-w1020_h770_q80.jpg",
+          "thumbnail": "https://ap.rdcpix.com/175225107/81e64471667f65c784ff7e3895a926adl-m0xd-w1020_h770_q80.jpg"
+        },
+        {
+          "original": "https://ap.rdcpix.com/536986385/81e64471667f65c784ff7e3895a926adl-m1xd-w1020_h770_q80.jpg",
+          "thumbnail": "https://ap.rdcpix.com/536986385/81e64471667f65c784ff7e3895a926adl-m1xd-w1020_h770_q80.jpg"
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "address": "B3 L3 Royale Residences, Sampaloc",
+      "city": "Manila",
+      "description": "RFO house in Manila",
+      "price": 4500000.00,
+      "contactPerson": "Jane Doe",
+      "type": "house",
+      "bedrooms": 3,
+      "bathrooms": 2,
+      "floors": 2,
+      "floorArea": 45,
+      "lotArea": 30,
+      "latitude": 14.6401,
+      "longitude": 120.9842,
+      "pictures": [
+        {
+          "original": "https://ap.rdcpix.com/862888007/00562746377e95ab53612dbca1bda561l-m1xd-w1020_h770_q80.jpg",
+          "thumbnail": "https://ap.rdcpix.com/862888007/00562746377e95ab53612dbca1bda561l-m1xd-w1020_h770_q80.jpg"
+        },
+        {
+          "original": "https://ap.rdcpix.com/156504853/00562746377e95ab53612dbca1bda561l-m3xd-w1020_h770_q80.jpg",
+          "thumbnail": "https://ap.rdcpix.com/156504853/00562746377e95ab53612dbca1bda561l-m3xd-w1020_h770_q80.jpg"
+        }
+      ]
+    }
+  ]
+}

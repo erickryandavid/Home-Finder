@@ -1,0 +1,33 @@
+.paymentCalculator {
+  .header {
+    margin-bottom: 8px;
+  }
+
+  :global(.ui.list) {
+    padding-left: 1rem;
+
+    p {
+      margin-bottom: 6px !important;
+    }
+
+    input {
+      width: 110px;
+    }
+
+    .downpaymentPercentage input {
+      width: 73px;
+    }
+  }
+
+  .summary {
+    padding-left: 1rem;
+
+    p {
+      margin-bottom: 6px !important;
+    }
+
+    .summaryHeader {
+      font-size: 16px;
+    }
+  }
+}
