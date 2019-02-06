@@ -1,0 +1,36 @@
+[[source]]
+name = "pypi"
+url = "https://pypi.org/simple"
+verify_ssl = true
+
+[dev-packages]
+pytz = "*"
+ipdb = "*"
+ipython = "*"
+mkdocs = "*"
+flake8 = "*"
+mock = "*"
+factory-boy = "*"
+coverage = "*"
+django-nose = "*"
+nose-progressive = "*"
+django-extensions = "*"
+
+[packages]
+pytz = "*"
+gunicorn = "*"
+newrelic = "*"
+django = "*"
+django-configurations = "*"
+psycopg2-binary = "*"
+dj-database-url = "*"
+django-model-utils = "*"
+django-unique-upload = "*"
+djangorestframework = "*"
+markdown = "*"
+django-filter = "*"
+django-storages = "*"
+boto3 = "*"
+
+[requires]
+python_version = "3.6"
