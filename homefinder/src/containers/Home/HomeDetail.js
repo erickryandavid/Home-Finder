@@ -127,7 +127,7 @@ class HomeDetail extends React.Component {
                 minimumFractionDigits: 2,
               })}
             </Header>
-            <Header as="h4">
+            <Header as="h3">
               {home.address}
               ,
               {' '}

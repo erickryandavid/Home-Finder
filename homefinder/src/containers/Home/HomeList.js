@@ -11,21 +11,8 @@ import ImageGallery from 'react-image-gallery';
 import { navigate } from '../../actions';
 import { listHomes } from '../../actions/home';
 import HomesMap from '../../components/Home/HomesMap';
+import { propertyTypeFilters, bedBathOptions } from './constants';
 import styles from './styles.module.scss';
-
-const bedBathOptions = [
-  { value: 0, text: 'Any' },
-  { value: 1, text: '1+' },
-  { value: 2, text: '2+' },
-  { value: 3, text: '3+' },
-];
-
-const typeOptions = [
-  { value: '', text: 'Any' },
-  { value: 'house', text: 'House' },
-  { value: 'condo', text: 'Condo' },
-  { value: 'lot', text: 'Lot' },
-];
 
 class HomeList extends React.Component {
   constructor(props) {
@@ -92,7 +79,7 @@ class HomeList extends React.Component {
               selection
               name="type"
               placeholder="Type"
-              options={typeOptions}
+              options={propertyTypeFilters}
               value={type}
               onChange={this.handleChange}
             />
@@ -190,12 +177,15 @@ class HomeList extends React.Component {
                 />
                 <Link to={`/homes/${home.id}`} className={styles.homeLink}>
                   <p className={styles.homePrice}>
-                    PHP
-                    {' '}
-                    {home.price.toLocaleString('en', {
-                      minimumFractionDigits: 2,
-                    })}
+                    <strong>
+                      PHP
+                      {' '}
+                      {home.price.toLocaleString('en', {
+                        minimumFractionDigits: 2,
+                      })}
+                    </strong>
                   </p>
+                  <p className={styles.homeLocation}>{`${home.address}, ${home.city}`}</p>
                   <List horizontal>
                     <List.Item>
                       {home.type.charAt(0).toUpperCase() + home.type.slice(1)}
@@ -219,7 +209,6 @@ class HomeList extends React.Component {
                       </List.Item>
                     )}
                   </List>
-                  <p>{`${home.address}, ${home.city}`}</p>
                 </Link>
               </Grid.Column>
             ))}
@@ -240,7 +229,7 @@ class HomeList extends React.Component {
 HomeList.propTypes = {
   homes: PropTypes.array,
   loading: PropTypes.bool,
-  location: PropTypes.shape.isRequired,
+  location: PropTypes.object.isRequired,
   listHomes: PropTypes.func.isRequired,
   navigate: PropTypes.func.isRequired,
 };
