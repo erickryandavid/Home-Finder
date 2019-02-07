@@ -16,11 +16,19 @@ class Common(Configuration):
         'django.contrib.messages',
         'django.contrib.staticfiles',
 
+        'django.contrib.sites',
+
 
         # Third party apps
         'rest_framework',            # utilities for rest apis
         'rest_framework.authtoken',  # token authentication
         'django_filters',            # for filtering rest endpoints
+
+        # https://bit.ly/2BnBOBo
+        'allauth',
+        'allauth.account',
+        'rest_auth',
+        'rest_auth.registration',
 
         # Your apps
         'api.users',
@@ -199,3 +207,6 @@ class Common(Configuration):
             'rest_framework.authentication.TokenAuthentication',
         )
     }
+
+    SITE_ID = 1
+    OLD_PASSWORD_FIELD_ENABLED = True
