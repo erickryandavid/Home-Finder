@@ -21,4 +21,4 @@ export function action(type, payload = {}) {
   };
 }
 
-export const navigate = (pathname, replace=false) => action(NAVIGATE, { pathname, replace });
+export const navigate = (pathname, replace = false) => action(NAVIGATE, { pathname, replace });

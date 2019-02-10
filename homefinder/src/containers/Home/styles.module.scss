@@ -192,7 +192,37 @@
 }
 
 .homeForm {
-  :global(.field) textarea {
-    resize: none;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding-top: 20px;
+  padding: 12px;
+  margin: auto;
+  width: 70%;
+
+  :global(.ui.form) {
+    width: 50%;
+  }
+
+  .hidden {
+    display: none;
+  }
+
+  .uploadImageButton {
+    background-color: #2185d0 !important;
+    border-radius: 4px !important;
+    padding: 11px 23px !important;
+    font-weight: 700 !important;
+    font-family: Lato, 'Helvetica Neue', Arial, Helvetica, sans-serif;
+  }
+
+  :global(.deleteImage) {
+    font-size: 16px !important;
+  }
+
+  .homeMap {
+    height: 300px !important;
+    margin-bottom: 12px;
   }
 }

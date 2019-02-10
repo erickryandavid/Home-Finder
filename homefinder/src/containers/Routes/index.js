@@ -8,6 +8,7 @@ import HomeSearch from '../Home';
 import HomeList from '../Home/HomeList';
 import HomeDetail from '../Home/HomeDetail';
 import HomeForm from '../Home/HomeForm';
+import UserMenu from './Menu';
 import styles from './styles.module.scss';
 
 class RouteBase extends React.Component {
@@ -18,9 +19,12 @@ class RouteBase extends React.Component {
           <Helmet>
             <title>HomeFinder</title>
           </Helmet>
-          <Link to="/">
-            <Header as="h1">HomeFinder</Header>
-          </Link>
+          <div className={styles.homeHeader}>
+            <Link to="/">
+              <Header as="h1">HomeFinder</Header>
+            </Link>
+            <UserMenu />
+          </div>
           <Switch>
             <Route exact path="/" component={HomeSearch} />
             <Route exact path="/homes" component={HomeList} />

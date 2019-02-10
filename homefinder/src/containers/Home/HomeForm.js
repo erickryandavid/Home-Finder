@@ -2,24 +2,28 @@
 /* eslint-disable jsx-a11y/label-has-for */
 
 import React from 'react';
+import PropTypes from 'prop-types';
 import ImageUploader from 'react-images-upload';
-import { Form, Input, Step } from 'semantic-ui-react';
+import { connect } from 'react-redux';
+import { Button, Form, Header, Input, Step } from 'semantic-ui-react';
 
+import HomesMap from '../../components/Home/HomesMap';
 import { propertyTypes, PHProvinces, PHCities } from './constants';
 import styles from './styles.module.scss';
 
-const steps = {
-  property: 'Property Details',
-  photos: 'Photos',
-  location: 'Location',
-  contact: 'Contact Details',
-};
+const steps = [
+  { title: 'Property Details', icon: 'home' },
+  { title: 'Photos', icon: 'photo' },
+  { title: 'Location', icon: 'map marker alternate' },
+  { title: 'Contact Details', icon: 'phone' },
+];
 
 class HomeForm extends React.Component {
   constructor(props) {
     super(props);
+    const { user } = props;
     this.state = {
-      activeStep: steps.property,
+      activeStep: 0,
       type: propertyTypes[0].value,
       title: '',
       description: '',
@@ -30,13 +34,23 @@ class HomeForm extends React.Component {
       latitude: '',
       longitude: '',
       pictures: [],
-      contactName: '',
-      contactEmail: '',
-      contactNumber: '',
+      contactName: user ? user.name : '',
+      contactEmail: user ? user.email : '',
+      contactNumber: user ? user.phone : '',
     };
   }
 
   handleStepClick = (e, { title }) => this.setState({ activeStep: title });
+
+  setStep = (step) => this.setState({ activeStep: step });
+
+  handlePropertyDetailsStep = () => this.setState({ activeStep: 0 });
+
+  handlePhotosStep = () => this.setState({ activeStep: 1 });
+
+  handleLocationStep = () => this.setState({ activeStep: 2 });
+
+  handleContactDetailsStep = () => this.setState({ activeStep: 3 });
 
   handleChange = (e, data) => {
     const { name, value } = data;
@@ -49,46 +63,34 @@ class HomeForm extends React.Component {
     }));
   };
 
+  handleSubmit = () => {
+    console.log('submitted');
+  };
+
   renderSteps = () => {
     const { activeStep } = this.state;
     return (
       <Step.Group size="mini">
-        <Step
-          active={activeStep === steps.property}
-          icon="home"
-          title={steps.property}
-          link
-          onClick={this.handleStepClick}
-        />
-        <Step
-          active={activeStep === steps.photos}
-          icon="photo"
-          title={steps.photos}
-          link
-          onClick={this.handleStepClick}
-        />
-        <Step
-          active={activeStep === steps.location}
-          icon="map marker alternate"
-          title={steps.location}
-          link
-          onClick={this.handleStepClick}
-        />
-        <Step
-          active={activeStep === steps.contact}
-          icon="phone"
-          title={steps.contact}
-          link
-          onClick={this.handleStepClick}
-        />
+        {steps.map((step, i) => (
+          <Step
+            key={i}
+            active={activeStep === i}
+            completed={activeStep > i}
+            icon={step.icon}
+            title={step.title}
+            link={activeStep >= i}
+            disabled={activeStep < i}
+            onClick={() => this.setStep(i)}
+          />
+        ))}
       </Step.Group>
     );
   };
 
   renderPropertyDetails = () => {
-    const { type, title, description, price } = this.state;
+    const { activeStep, type, title, description, price } = this.state;
     return (
-      <Form>
+      <Form className={activeStep !== 0 ? styles.hidden : ''}>
         <Form.Dropdown
           selection
           name="type"
@@ -121,27 +123,51 @@ class HomeForm extends React.Component {
             onChange={this.handleChange}
           />
         </Form.Field>
+        <Button
+          floated="right"
+          primary
+          onClick={this.handlePhotosStep}
+        >
+          Next
+        </Button>
       </Form>
     );
   };
 
   renderPhotosUpload = () => {
+    const { activeStep } = this.state;
     return (
-      <ImageUploader
-        withPreview
-        buttonText="Choose Images"
-        onChange={this.handleAddPictures}
-        imgExtension={['.jpg', '.png']}
-        label="Upload photos of your home here. Max file size: 5MB. Accepts jpg and png images only."
-        maxFileSize={5242880}
-      />
+      <Form className={activeStep !== 1 ? styles.hidden : ''}>
+        <ImageUploader
+          withPreview
+          buttonText="Choose Images"
+          buttonClassName={styles.uploadImageButton}
+          onChange={this.handleAddPictures}
+          imgExtension={['.jpg', '.png']}
+          label="Upload photos of your home here. Max file size: 5MB. Accepts jpg and png images only."
+          maxFileSize={5242880}
+        />
+        <Button
+          floated="left"
+          onClick={this.handlePropertyDetailsStep}
+        >
+          &lt; Back
+        </Button>
+        <Button
+          floated="right"
+          primary
+          onClick={this.handleLocationStep}
+        >
+          Next
+        </Button>
+      </Form>
     );
   };
 
   renderLocation = () => {
-    const { province, city, address, latitude, longitude } = this.state;
+    const { activeStep, province, city, address, latitude, longitude } = this.state;
     return (
-      <Form>
+      <Form className={activeStep !== 2 ? styles.hidden : ''}>
         <Form.Dropdown
           search
           selection
@@ -166,28 +192,56 @@ class HomeForm extends React.Component {
           value={address}
           onChange={this.handleChange}
         />
-        <Form.Input
-          name="latitude"
-          label="Latitude"
-          type="number"
-          value={latitude}
-          onChange={this.handleChange}
-        />
-        <Form.Input
-          name="longitude"
-          label="Longitude"
-          type="number"
-          value={longitude}
-          onChange={this.handleChange}
-        />
+        <Form.Group widths="equal">
+          <Form.Input
+            name="latitude"
+            label="Latitude"
+            type="number"
+            value={latitude}
+            onChange={this.handleChange}
+          />
+          <Form.Input
+            name="longitude"
+            label="Longitude"
+            type="number"
+            value={longitude}
+            onChange={this.handleChange}
+          />
+        </Form.Group>
+        {address && latitude && longitude && (
+          <div className={styles.homeMap}>
+            <HomesMap
+              homes={[{
+                address,
+                id: address,
+                latitude: parseFloat(latitude),
+                longitude: parseFloat(longitude),
+              }]}
+              zoom={14}
+            />
+          </div>
+        )}
+        <Button
+          floated="left"
+          onClick={this.handlePhotosStep}
+        >
+          &lt; Back
+        </Button>
+        <Button
+          floated="right"
+          primary
+          onClick={this.handleContactDetailsStep}
+        >
+          Next
+        </Button>
       </Form>
     );
   };
 
   renderContactDetails = () => {
-    const { contactName, contactEmail, contactNumber } = this.state;
+    const { activeStep, contactName, contactEmail, contactNumber } = this.state;
     return (
-      <Form>
+      <Form className={activeStep !== 3 ? styles.hidden : ''}>
         <Form.Input
           name="contactName"
           label="Full Name"
@@ -211,22 +265,48 @@ class HomeForm extends React.Component {
             onChange={this.handleChange}
           />
         </Form.Field>
+        <Button
+          floated="left"
+          onClick={this.handleLocationStep}
+        >
+          &lt; Back
+        </Button>
+        <Button
+          floated="right"
+          positive
+          onClick={this.handleSubmit}
+        >
+          Submit
+        </Button>
       </Form>
     );
   };
 
   render() {
-    const { activeStep } = this.state;
     return (
       <div className={styles.homeForm}>
+        <Header as="h3">List your Property</Header>
         {this.renderSteps()}
-        {activeStep === steps.property && this.renderPropertyDetails()}
-        {activeStep === steps.photos && this.renderPhotosUpload()}
-        {activeStep === steps.location && this.renderLocation()}
-        {activeStep === steps.contact && this.renderContactDetails()}
+        {this.renderPropertyDetails()}
+        {this.renderPhotosUpload()}
+        {this.renderLocation()}
+        {this.renderContactDetails()}
       </div>
     );
   }
 }
 
-export default HomeForm;
+HomeForm.propTypes = {
+  user: PropTypes.object,
+};
+
+HomeForm.defaultProps = {
+  user: null,
+};
+
+const mapStateToProps = (state) => {
+  const { user } = state.auth;
+  return { user };
+};
+
+export default connect(mapStateToProps)(HomeForm);

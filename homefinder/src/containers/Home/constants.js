@@ -32,13 +32,19 @@ const PHProvinces = orderBy(provinces.map(
 ), 'value', 'asc');
 
 const PHCities = orderBy(cities.map(
-  (city, index) => ({
-    ...city,
-    value: city.name,
-    text: city.name,
-    key: index,
-    city: true,
-  }),
+  (city, index) => {
+    const name = `${city.name}${city.city ? ' City' : ''}`;
+    const cityProvince = PHProvinces.find((p) => p.key === city.province).name;
+    const title = `${name}, ${cityProvince}`;
+    return {
+      ...city,
+      title,
+      value: name,
+      text: name,
+      key: index,
+      city: '', // override `city` attribute to avoid console error
+    };
+  },
 ), 'value', 'asc');
 
 export {

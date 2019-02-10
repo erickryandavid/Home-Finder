@@ -20,8 +20,9 @@ class HomesMap extends React.Component {
     return (
       <GoogleMapReact
         bootstrapURLKeys={{ key: 'AIzaSyAjeQqGZBtr410btzfnEhtSSYuP8Jqa2v4' }}
-        defaultCenter={mapCenter}
+        defaultCenter={center}
         defaultZoom={zoom}
+        center={mapCenter}
       >
         {homes.map((home) => (
           <MapLabel

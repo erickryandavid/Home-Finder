@@ -3,9 +3,8 @@ import { all, fork, take, takeLatest } from 'redux-saga/effects';
 import * as home from '../actions/home';
 import { NAVIGATE } from '../actions';
 import { history } from '../services';
-import {
-  listHomes,
-} from './home';
+import { authSaga } from './auth';
+import { listHomes } from './home';
 
 export function* watchNavigate() {
   while (true) {
@@ -20,6 +19,7 @@ export function* watchNavigate() {
 
 export default function* rootSaga() {
   yield all([
+    fork(authSaga),
     fork(watchNavigate),
   ]);
   yield takeLatest(home.LIST_HOMES.INIT, listHomes);
