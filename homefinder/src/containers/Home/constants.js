@@ -23,6 +23,16 @@ const bedBathOptions = [
   { value: 3, text: '3+' },
 ];
 
+const sortOptions = [
+  { value: 'newest', text: 'Newest', apiurl: '_sort=created&_order=desc' },
+  { value: 'lowestPrice', text: 'Lowest Price', apiurl: '_sort=price&_order=asc' },
+  { value: 'highestPrice', text: 'Highest Price', apiurl: '_sort=price&_order=desc' },
+  { value: 'bedrooms', text: 'Bedrooms', apiurl: '_sort=bedrooms&_order=desc' },
+  { value: 'bathrooms', text: 'Bathrooms', apiurl: '_sort=bathrooms&_order=desc' },
+  { value: 'floorArea', text: 'Floor Area', apiurl: '_sort=floorArea&_order=desc' },
+  { value: 'lotArea', text: 'Lot Area', apiurl: '_sort=lotArea&_order=desc' },
+];
+
 const PHProvinces = orderBy(provinces.map(
   province => ({
     ...province,
@@ -51,6 +61,7 @@ export {
   propertyTypes,
   propertyTypeFilters,
   bedBathOptions,
+  sortOptions,
   PHProvinces,
   PHCities,
 };

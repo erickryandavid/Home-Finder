@@ -1,5 +1,4 @@
 import React from 'react';
-import classNames from 'classnames';
 import Humanize from 'humanize-plus';
 import PropTypes from 'prop-types';
 import qs from 'querystring';
@@ -11,14 +10,14 @@ import ImageGallery from 'react-image-gallery';
 import { navigate } from '../../actions';
 import { listHomes } from '../../actions/home';
 import HomesMap from '../../components/Home/HomesMap';
-import { propertyTypeFilters, bedBathOptions } from './constants';
+import { propertyTypeFilters, bedBathOptions, sortOptions } from './constants';
 import styles from './styles.module.scss';
 
 class HomeList extends React.Component {
   constructor(props) {
     super(props);
     const params = qs.parse(props.location.search.slice(1));
-    const { q, type, bed, bath, minPrice, maxPrice, showMap } = params;
+    const { q, type, bed, bath, minPrice, maxPrice, showMap, sort } = params;
     this.state = {
       q: q || '',
       type: type || '',
@@ -27,6 +26,7 @@ class HomeList extends React.Component {
       minPrice: minPrice || '',
       maxPrice: maxPrice || '',
       showMap: showMap === 'true' || false,
+      sort: sort || 'newest',
     };
   }
 
@@ -72,9 +72,64 @@ class HomeList extends React.Component {
     });
   };
 
+  renderHome = ({ home }) => {
+    const { navigate } = this.props;
+    return (
+      <Grid.Column key={home.id}>
+        <div className={styles.homeItem}>
+          <ImageGallery
+            items={home.pictures}
+            lazyLoad
+            disableSwipe
+            disableArrowKeys
+            showFullscreenButton={false}
+            showPlayButton={false}
+            showThumbnails={false}
+            onClick={() => navigate(`/homes/${home.id}`)}
+          />
+          <Link to={`/homes/${home.id}`}>
+            <div className={styles.homeLink}>
+              <p className={styles.homePrice}>
+                PHP
+                {' '}
+                {home.price.toLocaleString('en', {
+                  minimumFractionDigits: 2,
+                })}
+              </p>
+              <p className={styles.homeLocation}>{`${home.address}, ${home.city}`}</p>
+              <List horizontal>
+                <List.Item>
+                  {home.type.charAt(0).toUpperCase() + home.type.slice(1)}
+                </List.Item>
+                <List.Item>
+                  {home.bedrooms}
+                  {' '}
+                  {`${Humanize.pluralize(home.bedrooms, 'bed')}`}
+                </List.Item>
+                <List.Item>
+                  {home.bathrooms}
+                  {' '}
+                  {`${Humanize.pluralize(home.bathrooms, 'bath')}`}
+                </List.Item>
+                <List.Item>
+                  {`Floor: ${home.floorArea} sqm`}
+                </List.Item>
+                {home.type === 'house' && (
+                  <List.Item>
+                    {`Lot: ${home.lotArea} sqm`}
+                  </List.Item>
+                )}
+              </List>
+            </div>
+          </Link>
+        </div>
+      </Grid.Column>
+    );
+  };
+
   render() {
-    const { homes, loading, navigate } = this.props;
-    const { q, type, bed, bath, minPrice, maxPrice, showMap } = this.state;
+    const { homes, loading } = this.props;
+    const { q, type, bed, bath, minPrice, maxPrice, showMap, sort } = this.state;
     return (
       <div className={styles.homeList}>
         <List horizontal>
@@ -146,32 +201,38 @@ class HomeList extends React.Component {
             </Button>
           </List.Item>
         </List>
-        {showMap ? (
-          <Button
-            icon
-            labelPosition="left"
-            className={styles.mapToggle}
-            onClick={this.handleHideMap}
-          >
-            <Icon name="list" />
-            View List
-          </Button>
-        ) : (
-          <Button
-            icon
-            labelPosition="left"
-            className={styles.mapToggle}
-            onClick={this.handleShowMap}
-          >
-            <Icon name="map marker alternate" />
-            View Map
-          </Button>
-        )}
-        <div
-          className={classNames(
-            styles.homesContainer,
-            showMap ? styles.homesContainerWithMap : null,
+        <div className={styles.sortMap}>
+          <Dropdown
+            selection
+            name="sort"
+            options={sortOptions}
+            value={sort}
+            onChange={this.handleChange}
+          />
+          {showMap ? (
+            <Button
+              icon
+              labelPosition="left"
+              className={styles.mapToggle}
+              onClick={this.handleHideMap}
+            >
+              <Icon name="list" />
+              View List
+            </Button>
+          ) : (
+            <Button
+              icon
+              labelPosition="left"
+              className={styles.mapToggle}
+              onClick={this.handleShowMap}
+            >
+              <Icon name="map marker alternate" />
+              View Map
+            </Button>
           )}
+        </div>
+        <div
+          className={styles.homesContainer}
         >
           <Dimmer active={loading} inverted>
             <Loader inverted content="Finding Homes" />
@@ -184,71 +245,20 @@ class HomeList extends React.Component {
             )}
           </p>
           <Grid
-            columns={showMap ? 2 : 3}
-            className={classNames(
-              styles.homesResult,
-              showMap ? styles.homesResultWithMap : null,
-            )}
+            columns="3"
+            className={styles.homesResult}
           >
-            {homes.map((home) => (
-              <Grid.Column key={home.id}>
-                <div className={styles.homeItem}>
-                  <ImageGallery
-                    items={home.pictures}
-                    lazyLoad
-                    disableSwipe
-                    disableArrowKeys
-                    showFullscreenButton={false}
-                    showPlayButton={false}
-                    showThumbnails={false}
-                    onClick={() => navigate(`/homes/${home.id}`)}
-                  />
-                  <Link to={`/homes/${home.id}`}>
-                    <div className={styles.homeLink}>
-                      <p className={styles.homePrice}>
-                        PHP
-                        {' '}
-                        {home.price.toLocaleString('en', {
-                          minimumFractionDigits: 2,
-                        })}
-                      </p>
-                      <p className={styles.homeLocation}>{`${home.address}, ${home.city}`}</p>
-                      <List horizontal>
-                        <List.Item>
-                          {home.type.charAt(0).toUpperCase() + home.type.slice(1)}
-                        </List.Item>
-                        <List.Item>
-                          {home.bedrooms}
-                          {' '}
-                          {`${Humanize.pluralize(home.bedrooms, 'bed')}`}
-                        </List.Item>
-                        <List.Item>
-                          {home.bathrooms}
-                          {' '}
-                          {`${Humanize.pluralize(home.bathrooms, 'bath')}`}
-                        </List.Item>
-                        <List.Item>
-                          {`Floor: ${home.floorArea} sqm`}
-                        </List.Item>
-                        {home.type === 'house' && (
-                          <List.Item>
-                            {`Lot: ${home.lotArea} sqm`}
-                          </List.Item>
-                        )}
-                      </List>
-                    </div>
-                  </Link>
-                </div>
-              </Grid.Column>
-            ))}
-          </Grid>
-          {showMap && (
-            <Grid columns={1} className={styles.homesMap}>
-              <Grid.Column>
+            <Grid.Column width={showMap ? 9 : 16}>
+              <Grid columns={showMap ? 2 : 3}>
+                {homes.map((home) => this.renderHome({ home }))}
+              </Grid>
+            </Grid.Column>
+            {showMap && (
+              <Grid.Column width="7" className={styles.homesMap}>
                 <HomesMap homes={homes} />
               </Grid.Column>
-            </Grid>
-          )}
+            )}
+          </Grid>
         </div>
       </div>
     );
