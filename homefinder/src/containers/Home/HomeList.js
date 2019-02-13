@@ -47,6 +47,19 @@ class HomeList extends React.Component {
     });
   };
 
+  handleClearFilters = () => {
+    this.setState({
+      type: '',
+      bed: '',
+      bath: '',
+      minPrice: '',
+      maxPrice: '',
+    }, () => {
+      this.updateUrl();
+      this.props.listHomes({ data: this.state });
+    });
+  };
+
   handleShowMap = () => {
     this.setState({ showMap: true }, () => {
       this.updateUrl();
@@ -123,6 +136,14 @@ class HomeList extends React.Component {
               value={bath}
               onChange={this.handleChange}
             />
+          </List.Item>
+          <List.Item>
+            <Button
+              basic
+              onClick={this.handleClearFilters}
+            >
+              Clear Filters
+            </Button>
           </List.Item>
         </List>
         {showMap ? (
