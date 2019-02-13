@@ -5,7 +5,7 @@ import cities from 'philippines/cities';
 const propertyTypes = [
   { value: 'house', text: 'House' },
   { value: 'land', text: 'Land' },
-  { value: 'condo', text: 'Condominium' },
+  { value: 'condominium', text: 'Condominium' },
   { value: 'apartment', text: 'Apartment' },
   { value: 'commercial', text: 'Commercial' },
   { value: 'foreclosure', text: 'Foreclosure' },
