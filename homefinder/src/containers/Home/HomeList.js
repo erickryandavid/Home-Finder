@@ -155,6 +155,13 @@ class HomeList extends React.Component {
           <Dimmer active={loading} inverted>
             <Loader inverted content="Finding Homes" />
           </Dimmer>
+          <p className={styles.resultsCount}>
+            {homes.length > 0 ? (
+              `${homes.length} ${Humanize.pluralize(homes.length, 'home')} found`
+            ) : (
+              'No homes found'
+            )}
+          </p>
           <Grid
             columns={showMap ? 2 : 3}
             className={classNames(
@@ -162,7 +169,6 @@ class HomeList extends React.Component {
               showMap ? styles.homesResultWithMap : null,
             )}
           >
-            {homes.length === 0 && <strong>No homes found</strong>}
             {homes.map((home) => (
               <Grid.Column key={home.id}>
                 <div className={styles.homeItem}>
