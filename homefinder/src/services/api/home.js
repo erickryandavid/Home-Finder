@@ -14,3 +14,10 @@ export const listHomes = ({ data }) => {
   }
   return callApi(url);
 };
+
+export const addHome = data => callApi(
+  'homes',
+  'POST',
+  { 'Content-Type': 'application/json' },
+  JSON.stringify(data),
+);

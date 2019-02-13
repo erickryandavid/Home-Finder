@@ -19,7 +19,7 @@
   }
 
   :global(.ui.dropdown) {
-    min-width: 100px !important;
+    min-width: 130px !important;
   }
 
   .price {
@@ -52,15 +52,13 @@
     margin-top: 0px !important;
 
     .homeItem {
-      outline-offset: -1rem;
       max-height: 372px;
 
       &:hover {
-        outline: 1px solid grey;
+        box-shadow: 0 0 24px #e5e5e5;
       }
 
       :global(.image-gallery) {
-        margin-bottom: 4px;
         cursor: pointer;
       }
 
@@ -71,6 +69,7 @@
       }
 
       .homeLink {
+        padding: 8px;
         color: rgba(0, 0, 0, .87);
 
         :global(.ui.list) {
@@ -85,6 +84,15 @@
         p {
           margin: 0px;
           margin-left: 4px;
+        }
+
+        .homePrice {
+          font-weight: bold;
+          font-size: 18px;
+        }
+
+        .homeLocation {
+          font-size: 16px;
         }
       }
     }
@@ -167,7 +175,7 @@
     .allDetails {
       width: 70% !important;
 
-      h4 {
+      h3 {
         margin: 1rem 0;
       }
 
@@ -180,5 +188,41 @@
       width: 30% !important;
       height: 300px;
     }
+  }
+}
+
+.homeForm {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding-top: 20px;
+  padding: 12px;
+  margin: auto;
+  width: 70%;
+
+  :global(.ui.form) {
+    width: 50%;
+  }
+
+  .hidden {
+    display: none;
+  }
+
+  .uploadImageButton {
+    background-color: #2185d0 !important;
+    border-radius: 4px !important;
+    padding: 11px 23px !important;
+    font-weight: 700 !important;
+    font-family: Lato, 'Helvetica Neue', Arial, Helvetica, sans-serif;
+  }
+
+  :global(.deleteImage) {
+    font-size: 16px !important;
+  }
+
+  .homeMap {
+    height: 300px !important;
+    margin-bottom: 12px;
   }
 }
