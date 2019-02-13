@@ -26,93 +26,86 @@
     width: 120px !important;
   }
 
-  .padLeft {
-    padding-left: 3em !important;
-  }
+  .sortMap {
+    display: flex;
+    margin-top: 4px;
+    justify-content: space-between;
 
-  .mapToggle {
-    float: right;
-    background-color: white !important;
-    border: 1px solid rgba(34, 36, 38, .15) !important;
+    .sortText {
+      margin-right: 8px;
+    }
 
-    i {
+    .mapToggle {
       background-color: white !important;
+      border: 1px solid rgba(34, 36, 38, .15) !important;
+
+      i {
+        background-color: white !important;
+      }
     }
   }
 
   .homesContainer {
     position: relative;
-  }
 
-  .homesContainerWithMap {
-    display: flex;
-  }
+    .resultsCount {
+      margin-bottom: 0px;
+      margin-top: 12px;
+      font-weight: bold;
+    }
 
-  .resultsCount {
-    margin-bottom: 0px;
-    margin-top: 12px;
-    font-weight: bold;
-  }
+    .homesResult {
+      margin-top: 0px !important;
 
-  .homesResult {
-    margin-top: 0px !important;
+      .homeItem {
 
-    .homeItem {
-      max-height: 372px;
+        &:hover {
+          box-shadow: 0 0 24px #e5e5e5;
+        }
 
-      &:hover {
-        box-shadow: 0 0 24px #e5e5e5;
-      }
+        :global(.image-gallery) {
+          cursor: pointer;
+        }
 
-      :global(.image-gallery) {
-        cursor: pointer;
-      }
+        :global(.image-gallery-image) img {
+          width: 100%;
+          height: 280px;
+          object-fit: cover;
+        }
 
-      :global(.image-gallery-image) img {
-        width: 100%;
-        height: 280px;
-        object-fit: cover;
-      }
+        .homeLink {
+          padding: 8px;
+          color: rgba(0, 0, 0, .87);
 
-      .homeLink {
-        padding: 8px;
-        color: rgba(0, 0, 0, .87);
+          :global(.ui.list) {
+            block-size: 19px;
+            margin-left: 4px;
 
-        :global(.ui.list) {
-          block-size: 19px;
-          margin-left: 4px;
-
-          :global(.ui.list) div {
-            padding: 0px;
+            :global(.ui.list) div {
+              padding: 0px;
+            }
           }
-        }
 
-        p {
-          margin: 0px;
-          margin-left: 4px;
-        }
+          p {
+            margin: 0px;
+            margin-left: 4px;
+          }
 
-        .homePrice {
-          font-weight: bold;
-          font-size: 18px;
-        }
+          .homePrice {
+            font-weight: bold;
+            font-size: 18px;
+          }
 
-        .homeLocation {
-          font-size: 16px;
+          .homeLocation {
+            font-size: 16px;
+          }
         }
       }
     }
-  }
 
-  .homesResultWithMap {
-    width: 55% !important;
-  }
-
-  .homesMap {
-    width: 50% !important;
-    height: 800px;
-    margin-top: 0px !important;
-    margin-left: 1rem !important;
+    .homesMap {
+      height: 800px;
+    }
   }
 }
 
