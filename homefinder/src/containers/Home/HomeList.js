@@ -164,52 +164,54 @@ class HomeList extends React.Component {
           >
             {homes.length === 0 && <strong>No homes found</strong>}
             {homes.map((home) => (
-              <Grid.Column key={home.id} className={styles.homeItem}>
-                <ImageGallery
-                  items={home.pictures}
-                  lazyLoad
-                  disableSwipe
-                  disableArrowKeys
-                  showFullscreenButton={false}
-                  showPlayButton={false}
-                  showThumbnails={false}
-                  onClick={() => navigate(`/homes/${home.id}`)}
-                />
-                <Link to={`/homes/${home.id}`} className={styles.homeLink}>
-                  <p className={styles.homePrice}>
-                    <strong>
-                      PHP
-                      {' '}
-                      {home.price.toLocaleString('en', {
-                        minimumFractionDigits: 2,
-                      })}
-                    </strong>
-                  </p>
-                  <p className={styles.homeLocation}>{`${home.address}, ${home.city}`}</p>
-                  <List horizontal>
-                    <List.Item>
-                      {home.type.charAt(0).toUpperCase() + home.type.slice(1)}
-                    </List.Item>
-                    <List.Item>
-                      {home.bedrooms}
-                      {' '}
-                      {`${Humanize.pluralize(home.bedrooms, 'bed')}`}
-                    </List.Item>
-                    <List.Item>
-                      {home.bathrooms}
-                      {' '}
-                      {`${Humanize.pluralize(home.bathrooms, 'bath')}`}
-                    </List.Item>
-                    <List.Item>
-                      {`Floor: ${home.floorArea} sqm`}
-                    </List.Item>
-                    {home.type === 'house' && (
-                      <List.Item>
-                        {`Lot: ${home.lotArea} sqm`}
-                      </List.Item>
-                    )}
-                  </List>
-                </Link>
+              <Grid.Column key={home.id}>
+                <div className={styles.homeItem}>
+                  <ImageGallery
+                    items={home.pictures}
+                    lazyLoad
+                    disableSwipe
+                    disableArrowKeys
+                    showFullscreenButton={false}
+                    showPlayButton={false}
+                    showThumbnails={false}
+                    onClick={() => navigate(`/homes/${home.id}`)}
+                  />
+                  <Link to={`/homes/${home.id}`}>
+                    <div className={styles.homeLink}>
+                      <p className={styles.homePrice}>
+                        PHP
+                        {' '}
+                        {home.price.toLocaleString('en', {
+                          minimumFractionDigits: 2,
+                        })}
+                      </p>
+                      <p className={styles.homeLocation}>{`${home.address}, ${home.city}`}</p>
+                      <List horizontal>
+                        <List.Item>
+                          {home.type.charAt(0).toUpperCase() + home.type.slice(1)}
+                        </List.Item>
+                        <List.Item>
+                          {home.bedrooms}
+                          {' '}
+                          {`${Humanize.pluralize(home.bedrooms, 'bed')}`}
+                        </List.Item>
+                        <List.Item>
+                          {home.bathrooms}
+                          {' '}
+                          {`${Humanize.pluralize(home.bathrooms, 'bath')}`}
+                        </List.Item>
+                        <List.Item>
+                          {`Floor: ${home.floorArea} sqm`}
+                        </List.Item>
+                        {home.type === 'house' && (
+                          <List.Item>
+                            {`Lot: ${home.lotArea} sqm`}
+                          </List.Item>
+                        )}
+                      </List>
+                    </div>
+                  </Link>
+                </div>
               </Grid.Column>
             ))}
           </Grid>

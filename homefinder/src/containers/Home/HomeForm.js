@@ -7,6 +7,7 @@ import ImageUploader from 'react-images-upload';
 import { connect } from 'react-redux';
 import { Button, Form, Header, Input, Step } from 'semantic-ui-react';
 
+import { addHome } from '../../actions/home';
 import HomesMap from '../../components/Home/HomesMap';
 import { propertyTypes, PHProvinces, PHCities } from './constants';
 import styles from './styles.module.scss';
@@ -28,13 +29,18 @@ class HomeForm extends React.Component {
       title: '',
       description: '',
       price: 0,
+      bedrooms: 0,
+      bathrooms: 0,
+      floors: 0,
+      floorArea: 0,
+      lotArea: 0,
       province: '',
       city: '',
       address: '',
       latitude: '',
       longitude: '',
       pictures: [],
-      contactName: user ? user.name : '',
+      contactPerson: user ? user.name : '',
       contactEmail: user ? user.email : '',
       contactNumber: user ? user.phone : '',
     };
@@ -64,7 +70,29 @@ class HomeForm extends React.Component {
   };
 
   handleSubmit = () => {
-    console.log('submitted');
+    const { addHome } = this.props;
+    const homeData = {
+      ...this.state,
+      bedrooms: parseInt(this.state.bedrooms, 10),
+      bathrooms: parseInt(this.state.bathrooms, 10),
+      floors: parseInt(this.state.floors, 10),
+      floorArea: parseFloat(this.state.floorArea),
+      lotArea: parseFloat(this.state.lotArea),
+      price: parseFloat(this.state.price),
+      latitude: parseFloat(this.state.latitude),
+      longitude: parseFloat(this.state.longitude),
+      pictures: [
+        {
+          original: 'https://ap.rdcpix.com/913651266/96bb300a152477ce6324496e6ab64421l-m0xd-w1020_h770_q80.jpg',
+          thumbnail: 'https://ap.rdcpix.com/913651266/96bb300a152477ce6324496e6ab64421l-m0xd-w1020_h770_q80.jpg',
+        },
+        {
+          original: 'https://ap.rdcpix.com/259764103/96bb300a152477ce6324496e6ab64421l-m1xd-w1020_h770_q80.jpg',
+          thumbnail: 'https://ap.rdcpix.com/259764103/96bb300a152477ce6324496e6ab64421l-m1xd-w1020_h770_q80.jpg',
+        },
+      ],
+    };
+    addHome(homeData);
   };
 
   renderSteps = () => {
@@ -88,7 +116,18 @@ class HomeForm extends React.Component {
   };
 
   renderPropertyDetails = () => {
-    const { activeStep, type, title, description, price } = this.state;
+    const {
+      activeStep,
+      type,
+      title,
+      description,
+      price,
+      bedrooms,
+      bathrooms,
+      floors,
+      floorArea,
+      lotArea,
+    } = this.state;
     return (
       <Form className={activeStep !== 0 ? styles.hidden : ''}>
         <Form.Dropdown
@@ -123,6 +162,53 @@ class HomeForm extends React.Component {
             onChange={this.handleChange}
           />
         </Form.Field>
+        {type !== 'condo' && type !== 'land' && type !== 'apartment' && (
+          <Form.Input
+            name="floors"
+            label="# of Floors"
+            type="number"
+            value={floors}
+            onChange={this.handleChange}
+          />
+        )}
+        {type !== 'land' && (
+          <Form.Group widths="equal">
+            <Form.Input
+              name="bedrooms"
+              label="# of Bedrooms"
+              type="number"
+              value={bedrooms}
+              onChange={this.handleChange}
+            />
+            <Form.Input
+              name="bathrooms"
+              label="# of Bathrooms"
+              type="number"
+              value={bathrooms}
+              onChange={this.handleChange}
+            />
+          </Form.Group>
+        )}
+        <Form.Group widths="equal">
+          {type !== 'land' && (
+            <Form.Input
+              name="floorArea"
+              label="Floor Area"
+              type="number"
+              value={floorArea}
+              onChange={this.handleChange}
+            />
+          )}
+          {type !== 'condo' && type !== 'apartment' && (
+            <Form.Input
+              name="lotArea"
+              label="Lot Area"
+              type="number"
+              value={lotArea}
+              onChange={this.handleChange}
+            />
+          )}
+        </Form.Group>
         <Button
           floated="right"
           primary
@@ -239,13 +325,13 @@ class HomeForm extends React.Component {
   };
 
   renderContactDetails = () => {
-    const { activeStep, contactName, contactEmail, contactNumber } = this.state;
+    const { activeStep, contactPerson, contactEmail, contactNumber } = this.state;
     return (
       <Form className={activeStep !== 3 ? styles.hidden : ''}>
         <Form.Input
-          name="contactName"
+          name="contactPerson"
           label="Full Name"
-          value={contactName}
+          value={contactPerson}
           onChange={this.handleChange}
         />
         <Form.Input
@@ -298,6 +384,7 @@ class HomeForm extends React.Component {
 
 HomeForm.propTypes = {
   user: PropTypes.object,
+  addHome: PropTypes.func.isRequired,
 };
 
 HomeForm.defaultProps = {
@@ -309,4 +396,8 @@ const mapStateToProps = (state) => {
   return { user };
 };
 
-export default connect(mapStateToProps)(HomeForm);
+const mapDispatchToProps = {
+  addHome: addHome.init,
+};
+
+export default connect(mapStateToProps, mapDispatchToProps)(HomeForm);

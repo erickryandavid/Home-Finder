@@ -52,15 +52,13 @@
     margin-top: 0px !important;
 
     .homeItem {
-      outline-offset: -1rem;
       max-height: 372px;
 
       &:hover {
-        outline: 1px solid grey;
+        box-shadow: 0 0 24px #e5e5e5;
       }
 
       :global(.image-gallery) {
-        margin-bottom: 4px;
         cursor: pointer;
       }
 
@@ -71,6 +69,7 @@
       }
 
       .homeLink {
+        padding: 8px;
         color: rgba(0, 0, 0, .87);
 
         :global(.ui.list) {
@@ -88,11 +87,12 @@
         }
 
         .homePrice {
-          font-size: 16px;
+          font-weight: bold;
+          font-size: 18px;
         }
 
         .homeLocation {
-          font-size: 15px;
+          font-size: 16px;
         }
       }
     }
