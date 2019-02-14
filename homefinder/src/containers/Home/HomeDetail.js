@@ -3,7 +3,7 @@ import Humanize from 'humanize-plus';
 import PropTypes from 'prop-types';
 import ImageGallery from 'react-image-gallery';
 import { connect } from 'react-redux';
-import { Button, Form, Header, Icon, Label, List, TextArea } from 'semantic-ui-react';
+import { Button, Form, Header, Icon, Label, List, Modal, TextArea } from 'semantic-ui-react';
 
 import HomesMap from '../../components/Home/HomesMap';
 import MortgageCalculator from '../../components/Home/MortgageCalculator';
@@ -19,6 +19,8 @@ class HomeDetail extends React.Component {
       phone: '',
       message: '',
       contactError: false,
+      showNav: false,
+      showGallery: false,
     };
   }
 
@@ -38,7 +40,16 @@ class HomeDetail extends React.Component {
 
   render() {
     const { home, history } = this.props;
-    const { contacted, name, email, phone, message, contactError } = this.state;
+    const {
+      contacted,
+      name,
+      email,
+      phone,
+      message,
+      contactError,
+      showNav,
+      showGallery,
+    } = this.state;
 
     return (
       <div className={styles.homeDetails}>
@@ -47,15 +58,24 @@ class HomeDetail extends React.Component {
           Back to Search
         </span>
         <div className={styles.homePicturesForm}>
-          <ImageGallery
-            items={home.pictures}
-            lazyLoad
-            disableSwipe
-            disableArrowKeys
-            showFullscreenButton={false}
-            showPlayButton={false}
-            showThumbnails={false}
-          />
+          <div
+            className={styles.homePicturesContainer}
+            onMouseOver={() => this.setState({ showNav: true })}
+            onMouseLeave={() => this.setState({ showNav: false })}
+            onFocus={() => this.setState({ showNav: true })}
+          >
+            <ImageGallery
+              items={home.pictures}
+              lazyLoad
+              disableSwipe
+              disableArrowKeys
+              showFullscreenButton={false}
+              showPlayButton={false}
+              showThumbnails={false}
+              showNav={showNav}
+              onClick={() => this.setState({ showGallery: true })}
+            />
+          </div>
           <Form className={styles.contactForm}>
             <Header as="h3">Learn more about this property</Header>
             <Form.Input
@@ -183,6 +203,24 @@ class HomeDetail extends React.Component {
             <HomesMap homes={[home]} zoom={14} />
           </div>
         </div>
+        <Modal
+          size="small"
+          className={styles.homeImageGallery}
+          open={showGallery}
+          onClose={() => this.setState({ showGallery: false })}
+        >
+          <Modal.Content>
+            <ImageGallery
+              items={home.pictures}
+              lazyLoad
+              disableSwipe
+              disableArrowKeys
+              showFullscreenButton={false}
+              showPlayButton={false}
+              showBullets
+            />
+          </Modal.Content>
+        </Modal>
       </div>
     );
   }
