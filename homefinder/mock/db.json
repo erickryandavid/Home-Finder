@@ -7,7 +7,7 @@
       "city": "Imus City, Cavite",
       "description": "House for sale in Imus City, Cavite",
       "price": 2000000,
-      "contactPerson": "Erick Ryan David",
+      "contactPersonId": 1,
       "type": "house",
       "bedrooms": 2,
       "bathrooms": 2,
@@ -34,7 +34,7 @@
       "city": "Pasay City",
       "description": "Best condo in Pasay",
       "price": 3000000,
-      "contactPerson": "John Doe",
+      "contactPersonId": 2,
       "type": "condominium",
       "bedrooms": 1,
       "bathrooms": 1,
@@ -61,7 +61,7 @@
       "city": "Manila",
       "description": "Best condo in Manila",
       "price": 3200000,
-      "contactPerson": "Jane Doe",
+      "contactPersonId": 3,
       "type": "condominium",
       "bedrooms": 1,
       "bathrooms": 1,
@@ -88,7 +88,7 @@
       "city": "Quezon City",
       "description": "Ancestral house in QC",
       "price": 10000000,
-      "contactPerson": "Old Guy",
+      "contactPersonId": 1,
       "type": "house",
       "bedrooms": 6,
       "bathrooms": 2,
@@ -115,7 +115,7 @@
       "city": "Pasay City",
       "description": "Fully furnished house in Pasay",
       "price": 4000000,
-      "contactPerson": "John Doe",
+      "contactPersonId": 2,
       "type": "house",
       "bedrooms": 3,
       "bathrooms": 2,
@@ -142,7 +142,7 @@
       "city": "Manila",
       "description": "RFO house in Manila",
       "price": 4500000,
-      "contactPerson": "Jane Doe",
+      "contactPersonId": 3,
       "type": "house",
       "bedrooms": 3,
       "bathrooms": 2,
@@ -161,6 +161,98 @@
           "thumbnail": "https://ap.rdcpix.com/156504853/00562746377e95ab53612dbca1bda561l-m3xd-w1020_h770_q80.jpg"
         }
       ]
+    }
+  ],
+  "users": [
+    {
+      "id": 1,
+      "slug": "davz",
+      "email": "davz@icannhas.com",
+      "name": "Erick Ryan David",
+      "phone": "+639334136621"
+    },
+    {
+      "id": 2,
+      "slug": "johndoe",
+      "email": "johndoe@gmail.com",
+      "name": "John Doe",
+      "phone": "+639111111111"
+    },
+    {
+      "id": 3,
+      "slug": "janedoe",
+      "email": "janedoe@gmail.com",
+      "name": "Jane Doe",
+      "phone": "+639222222222"
+    }
+  ],
+  "rooms": [
+    {
+      "id": 1,
+      "name": "observable-davz-johndoe-room",
+      "usersId": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": 2,
+      "name": "observable-davz-janedoe-room",
+      "usersId": [
+        1,
+        3
+      ]
+    }
+  ],
+  "messages": [
+    {
+      "id": 1,
+      "message": "hello",
+      "roomId": 1,
+      "from": 1,
+      "created": 1547926200000
+    },
+    {
+      "id": 2,
+      "message": "hi miss jane",
+      "roomId": 2,
+      "from": 1,
+      "created": 1577926200000
+    },
+    {
+      "roomId": 1,
+      "message": "hi there",
+      "from": 1,
+      "created": 1550228418180,
+      "id": 3
+    },
+    {
+      "roomId": 1,
+      "message": "thanks!",
+      "from": 1,
+      "created": 1550228590313,
+      "id": 4
+    },
+    {
+      "roomId": "1",
+      "message": "ttyl",
+      "from": 1,
+      "created": 1550228662308,
+      "id": 5
+    },
+    {
+      "roomId": "1",
+      "message": "see you tomorrow!",
+      "from": 1,
+      "created": 1550228769565,
+      "id": 6
+    },
+    {
+      "roomId": "1",
+      "message": "still there?",
+      "from": 1,
+      "created": 1550228851846,
+      "id": 7
     }
   ]
 }

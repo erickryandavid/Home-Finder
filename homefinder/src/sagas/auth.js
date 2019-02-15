@@ -5,7 +5,15 @@ import { navigate } from '../actions';
 
 export function* loginTask({ next }) {
   yield put(auth.login.request());
-  yield put(auth.login.success());
+  // hard-coded user
+  const response = {
+    id: 1,
+    slug: 'davz',
+    email: 'davz@icannhas.com',
+    name: 'Erick Ryan David',
+    phone: '+639334136621',
+  };
+  yield put(auth.login.success(response));
   if (next) yield put(navigate(next));
 }
 
