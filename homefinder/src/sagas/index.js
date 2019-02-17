@@ -28,8 +28,8 @@ export default function* rootSaga() {
   ]);
   yield takeLatest(home.LIST_HOMES.INIT, listHomes);
   yield takeLatest(chat.LIST_ROOMS.INIT, listRooms);
-  yield takeLatest(chat.FETCH_ROOM_MESSAGES.INIT, fetchRoomMessages);
+  yield takeEvery(chat.FETCH_ROOM_MESSAGES.INIT, fetchRoomMessages);
   yield takeLatest(user.LIST_USERS.INIT, listUsers);
   yield takeEvery(home.ADD_HOME.INIT, addHome);
-  yield takeEvery(chat.ADD_ROOM_MESSAGE.INIT, addRoomMessage);
+  yield takeLatest(chat.ADD_ROOM_MESSAGE.INIT, addRoomMessage);
 }

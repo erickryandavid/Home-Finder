@@ -12,3 +12,28 @@
     }
   }
 }
+
+.hidden {
+  display: none !important;
+}
+
+.chatContainer {
+  position: fixed;
+  bottom: 40px;
+  right: 40px;
+  z-index: 1000;
+  text-align: right;
+
+  .chatRooms {
+    padding: 12px;
+    margin-bottom: 8px;
+    border-radius: 4px;
+    background-color: #e0e1e2;
+    display: flex;
+    box-shadow: 0 0 8px #777;
+
+    :global(.ui.menu) a {
+      border-top-width: 0px !important;
+    }
+  }
+}

@@ -14,7 +14,7 @@ export const listRooms = {
 export const fetchRoomMessages = {
   init: (roomId) => action(FETCH_ROOM_MESSAGES.INIT, { roomId }),
   request: () => action(FETCH_ROOM_MESSAGES.REQUEST),
-  success: (response) => action(FETCH_ROOM_MESSAGES.SUCCESS, { response }),
+  success: (roomId, response) => action(FETCH_ROOM_MESSAGES.SUCCESS, { roomId, response }),
   failure: (error, errorDetails) => action(FETCH_ROOM_MESSAGES.FAILURE, { error, errorDetails }),
 };
 

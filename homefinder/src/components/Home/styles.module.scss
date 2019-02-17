@@ -31,3 +31,19 @@
     }
   }
 }
+
+.chatRoom {
+  background-color: white;
+  border-radius: 4px;
+  border-top-left-radius: 0px;
+  padding: 4px;
+  width: 230px;
+  text-align: left;
+
+  :global(.ui.list) {
+    height: 284px;
+    overflow-y: auto;
+    margin-bottom: 4px;
+    padding: 8px !important;
+  }
+}

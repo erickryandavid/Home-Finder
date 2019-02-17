@@ -17,7 +17,7 @@ export function* fetchRoomMessages({ roomId }) {
   yield put(chat.fetchRoomMessages.request());
   const { response, error, errorDetails } = yield call(api.fetchRoomMessages, roomId);
   if (response) {
-    yield put(chat.fetchRoomMessages.success(response));
+    yield put(chat.fetchRoomMessages.success(roomId, response));
   } else {
     yield put(chat.fetchRoomMessages.failure(error, errorDetails));
   }

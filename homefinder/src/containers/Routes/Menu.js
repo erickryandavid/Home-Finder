@@ -11,17 +11,25 @@ class UserMenu extends React.Component {
     super(props);
     this.state = {
       modalOpen: false,
+      email: '',
+      password: '',
       next: '',
     };
   }
+
+  handleChange = (e, data) => {
+    const { name, value } = data;
+    this.setState({ [name]: value });
+  };
 
   handleLogin = ({ next }) => this.setState({ next, modalOpen: true });
 
   handleModalClose = () => this.setState({ modalOpen: false });
 
   handleSubmit = () => {
-    const { next } = this.state;
-    this.props.login({ next });
+    const { email, password, next } = this.state;
+    const data = { email, password };
+    this.props.login(data, next);
     this.handleModalClose();
   };
 
@@ -71,11 +79,13 @@ class UserMenu extends React.Component {
                 name="email"
                 label="Email Address"
                 type="email"
+                onChange={this.handleChange}
               />
               <Form.Input
                 type="password"
                 name="password"
                 label="Password"
+                onChange={this.handleChange}
               />
               <Button
                 primary

@@ -2,6 +2,8 @@ import React from 'react';
 import PropTypes from 'prop-types';
 import { Form, List } from 'semantic-ui-react';
 
+import styles from './styles.module.scss';
+
 class ChatRoom extends React.Component {
   constructor(props) {
     super(props);
@@ -12,7 +14,8 @@ class ChatRoom extends React.Component {
 
   handleSendMessage = () => {
     const { messageText } = this.state;
-    this.props.onSendMessage(messageText);
+    const { roomId, roomName } = this.props;
+    this.props.onSendMessage(roomId, roomName, messageText);
     this.setState({ messageText: '' });
   };
 
@@ -23,7 +26,7 @@ class ChatRoom extends React.Component {
     return (
       <List.Item key={messageId}>
         <List.Content>
-          <List.Header>{user ? user.slug : 'anonymous'}</List.Header>
+          <List.Header>{user ? user.name : 'Anonymous'}</List.Header>
           <List.Description>{message}</List.Description>
         </List.Content>
       </List.Item>
@@ -34,7 +37,7 @@ class ChatRoom extends React.Component {
     const { messages } = this.props;
     const { messageText } = this.state;
     return (
-      <React.Fragment>
+      <div className={styles.chatRoom}>
         <List>
           {messages.map(message => this.renderMessage(message))}
         </List>
@@ -47,12 +50,14 @@ class ChatRoom extends React.Component {
             onChange={(e, { value }) => this.setState({ messageText: value })}
           />
         </Form>
-      </React.Fragment>
+      </div>
     );
   }
 }
 
 ChatRoom.propTypes = {
+  roomId: PropTypes.number.isRequired,
+  roomName: PropTypes.string.isRequired,
   messages: PropTypes.array,
   users: PropTypes.array,
   onSendMessage: PropTypes.func.isRequired,

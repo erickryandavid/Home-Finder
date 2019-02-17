@@ -1,14 +1,11 @@
 import React from 'react';
 import Humanize from 'humanize-plus';
-import moment from 'moment';
 import PropTypes from 'prop-types';
 import ImageGallery from 'react-image-gallery';
 import { connect } from 'react-redux';
 import { Button, Form, Header, Icon, Label, List, Modal, TextArea } from 'semantic-ui-react';
 
-import { fetchRoomMessages, addRoomMessage } from '../../actions/chat';
 import HomesMap from '../../components/Home/HomesMap';
-import ChatRoom from '../../components/Home/ChatRoom';
 import MortgageCalculator from '../../components/Home/MortgageCalculator';
 import styles from './styles.module.scss';
 
@@ -24,35 +21,7 @@ class HomeDetail extends React.Component {
       contactError: false,
       showNav: false,
       showGallery: false,
-      roomName: '',
-      subscribed: false,
     };
-  }
-
-  componentWillReceiveProps(props) {
-    const { subscribed } = this.state;
-    const { user, contactPerson, drone, rooms, fetchRoomMessages, addRoomMessage } = props;
-
-    if (!subscribed && user && contactPerson && drone) {
-      const roomName = `observable-${user.slug}-${contactPerson.slug}-room`;
-      const room = drone.subscribe(roomName);
-      this.setState({ roomName, subscribed: true });
-
-      const roomObj = rooms.find(r => r.name === roomName);
-      if (roomObj) {
-        const roomId = roomObj.id;
-        fetchRoomMessages(roomId);
-        room.on('data', (data, sender) => {
-          const messageData = {
-            roomId: parseInt(roomId, 10),
-            message: data,
-            from: sender.clientData.id,
-            created: moment().valueOf(),
-          };
-          addRoomMessage(roomId, messageData);
-        });
-      }
-    }
   }
 
   handleChange = (e, data) => {
@@ -69,19 +38,8 @@ class HomeDetail extends React.Component {
     }
   };
 
-  handleSendMessage = (message) => {
-    const { drone } = this.props;
-    const { roomName } = this.state;
-    if (drone) {
-      drone.publish({
-        room: roomName,
-        message,
-      });
-    }
-  };
-
   render() {
-    const { history, home, contactPerson, users, roomMessages } = this.props;
+    const { history, home, contactPerson } = this.props;
     const {
       contacted,
       name,
@@ -118,67 +76,69 @@ class HomeDetail extends React.Component {
               onClick={() => this.setState({ showGallery: true })}
             />
           </div>
-          <Form className={styles.contactForm}>
-            <Header as="h3">Learn more about this property</Header>
-            <Form.Input
-              placeholder="Name"
-              name="name"
-              value={name}
-              onChange={this.handleChange}
-            />
-            {contactError && name === '' && (
-              <Label basic color="red" pointing className={styles.inputError}>
+          <div className={styles.contactAgent}>
+            <Form>
+              <Header as="h3">Learn more about the property</Header>
+              <Form.Input
+                placeholder="Name"
+                name="name"
+                value={name}
+                onChange={this.handleChange}
+              />
+              {contactError && name === '' && (
+                <Label basic color="red" pointing className={styles.inputError}>
                 Please enter a value
-              </Label>
-            )}
-            <Form.Input
-              placeholder="Email"
-              name="email"
-              value={email}
-              onChange={this.handleChange}
-            />
-            {contactError && email === '' && (
-              <Label basic color="red" pointing className={styles.inputError}>
-                Please enter a value
-              </Label>
-            )}
-            <Form.Input
-              placeholder="Phone"
-              name="phone"
-              value={phone}
-              onChange={this.handleChange}
-            />
-            {contactError && phone === '' && (
-              <Label basic color="red" pointing className={styles.inputError}>
-                Please enter a value
-              </Label>
-            )}
-            <TextArea
-              rows={2}
-              placeholder={`I'm interested in ${home.address}`}
-              name="message"
-              value={message}
-              onChange={this.handleChange}
-            />
-            {contactError && message === '' && (
-              <Label basic color="red" pointing>
-                Please enter a value
-              </Label>
-            )}
-            <Button
-              primary
-              fluid
-              disabled={contacted}
-              onClick={this.handleContactSubmit}
-            >
-              Contact Agent
-            </Button>
-            {contacted && (
-              <p className={styles.contacted}>
-                {`Thank you for your interest! Your message was sent to ${contactPerson.name}. Check your email for their reply.`}
-              </p>
-            )}
-          </Form>
+                </Label>
+              )}
+              <Form.Input
+                placeholder="Email"
+                name="email"
+                value={email}
+                onChange={this.handleChange}
+              />
+              {contactError && email === '' && (
+                <Label basic color="red" pointing className={styles.inputError}>
+                  Please enter a value
+                </Label>
+              )}
+              <Form.Input
+                placeholder="Phone"
+                name="phone"
+                value={phone}
+                onChange={this.handleChange}
+              />
+              {contactError && phone === '' && (
+                <Label basic color="red" pointing className={styles.inputError}>
+                  Please enter a value
+                </Label>
+              )}
+              <TextArea
+                rows={2}
+                placeholder={`I'm interested in ${home.address}`}
+                name="message"
+                value={message}
+                onChange={this.handleChange}
+              />
+              {contactError && message === '' && (
+                <Label basic color="red" pointing>
+                  Please enter a value
+                </Label>
+              )}
+              <Button
+                primary
+                fluid
+                disabled={contacted}
+                onClick={this.handleContactSubmit}
+              >
+                Contact Agent
+              </Button>
+              {contacted && (
+                <p className={styles.contacted}>
+                  {`Thank you for your interest! Your message was sent to ${contactPerson.name}. Check your email for their reply.`}
+                </p>
+              )}
+            </Form>
+          </div>
         </div>
         <div className={styles.details}>
           <div className={styles.allDetails}>
@@ -240,11 +200,6 @@ class HomeDetail extends React.Component {
               {home.description}
             </p>
             <MortgageCalculator price={home.price} />
-            <ChatRoom
-              messages={roomMessages}
-              users={users}
-              onSendMessage={this.handleSendMessage}
-            />
           </div>
           <div className={styles.homeMap}>
             <HomesMap homes={[home]} zoom={14} />
@@ -275,31 +230,17 @@ class HomeDetail extends React.Component {
 
 HomeDetail.propTypes = {
   history: PropTypes.shape().isRequired,
-  drone: PropTypes.object,
   home: PropTypes.object,
   contactPerson: PropTypes.object,
-  user: PropTypes.object,
-  rooms: PropTypes.array,
-  roomMessages: PropTypes.array,
-  fetchRoomMessages: PropTypes.func.isRequired,
-  addRoomMessage: PropTypes.func.isRequired,
-  users: PropTypes.array,
 };
 
 HomeDetail.defaultProps = {
-  drone: null,
   home: {},
   contactPerson: {},
-  user: null,
-  rooms: [],
-  roomMessages: [],
-  users: [],
 };
 
 const mapStateToProps = (state, props) => {
   const {
-    auth: { user },
-    chat: { rooms, roomMessages },
     home: { homes },
     user: { users },
   } = state;
@@ -309,18 +250,9 @@ const mapStateToProps = (state, props) => {
   const contactPerson = users.find(u => u.id === home.contactPersonId);
 
   return {
-    user,
-    rooms,
-    roomMessages,
     home,
     contactPerson,
-    users,
   };
 };
 
-const mapDispatchToProps = {
-  fetchRoomMessages: fetchRoomMessages.init,
-  addRoomMessage: addRoomMessage.init,
-};
-
-export default connect(mapStateToProps, mapDispatchToProps)(HomeDetail);
+export default connect(mapStateToProps)(HomeDetail);

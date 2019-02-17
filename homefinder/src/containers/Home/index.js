@@ -44,7 +44,8 @@ class HomeSearch extends React.Component {
 
   handleSubmit = () => {
     const { q } = this.state;
-    const searchParams = { q: q.split(',')[0] };
+    // const searchParams = { q: q.split(',')[0] };
+    const searchParams = { q };
     const urlSearchString = qs.stringify(searchParams);
     this.props.navigate(`/homes?${urlSearchString}`);
   };

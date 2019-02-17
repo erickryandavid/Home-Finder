@@ -31,7 +31,7 @@
       "id": 2,
       "created": 1577921200000,
       "address": "Azalea Residences, Nichols",
-      "city": "Pasay City",
+      "city": "Pasay City, Metro Manila",
       "description": "Best condo in Pasay",
       "price": 3000000,
       "contactPersonId": 2,
@@ -58,7 +58,7 @@
       "id": 3,
       "created": 1577923600000,
       "address": "Carnation Residences, Paco",
-      "city": "Manila",
+      "city": "Manila City, Metro Manila",
       "description": "Best condo in Manila",
       "price": 3200000,
       "contactPersonId": 3,
@@ -85,7 +85,7 @@
       "id": 4,
       "created": 1577920200000,
       "address": "111 Old Street, Novaliches",
-      "city": "Quezon City",
+      "city": "Quezon City, Metro Manila",
       "description": "Ancestral house in QC",
       "price": 10000000,
       "contactPersonId": 1,
@@ -112,7 +112,7 @@
       "id": 5,
       "created": 1577919200000,
       "address": "B2 L2 Park Infina Village, Olivarez",
-      "city": "Pasay City",
+      "city": "Pasay City, Metro Manila",
       "description": "Fully furnished house in Pasay",
       "price": 4000000,
       "contactPersonId": 2,
@@ -139,7 +139,7 @@
       "id": 6,
       "created": 1577926200000,
       "address": "B3 L3 Royale Residences, Sampaloc",
-      "city": "Manila",
+      "city": "Manila City, Metro Manila",
       "description": "RFO house in Manila",
       "price": 4500000,
       "contactPersonId": 3,
@@ -202,6 +202,14 @@
         1,
         3
       ]
+    },
+    {
+      "id": 3,
+      "name": "observable-johndoe-janedoe-room",
+      "usersId": [
+        2,
+        3
+      ]
     }
   ],
   "messages": [
@@ -217,42 +225,7 @@
       "message": "hi miss jane",
       "roomId": 2,
       "from": 1,
-      "created": 1577926200000
-    },
-    {
-      "roomId": 1,
-      "message": "hi there",
-      "from": 1,
-      "created": 1550228418180,
-      "id": 3
-    },
-    {
-      "roomId": 1,
-      "message": "thanks!",
-      "from": 1,
-      "created": 1550228590313,
-      "id": 4
-    },
-    {
-      "roomId": "1",
-      "message": "ttyl",
-      "from": 1,
-      "created": 1550228662308,
-      "id": 5
-    },
-    {
-      "roomId": "1",
-      "message": "see you tomorrow!",
-      "from": 1,
-      "created": 1550228769565,
-      "id": 6
-    },
-    {
-      "roomId": "1",
-      "message": "still there?",
-      "from": 1,
-      "created": 1550228851846,
-      "id": 7
+      "created": 1547926200000
     }
   ]
 }

@@ -4,7 +4,7 @@ export const AUTH_LOGIN = createRequestTypes('AUTH_LOGIN');
 export const AUTH_LOGOUT = createRequestTypes('AUTH_LOGOUT');
 
 export const login = {
-  init: ({ next }) => action(AUTH_LOGIN.INIT, { next }),
+  init: (data, next) => action(AUTH_LOGIN.INIT, { data, next }),
   request: () => action(AUTH_LOGIN.REQUEST),
   success: (response) => action(AUTH_LOGIN.SUCCESS, { response }),
   failure: (error, errorDetails) => action(AUTH_LOGIN.FAILURE, { error, errorDetails }),
