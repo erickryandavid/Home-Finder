@@ -39,7 +39,7 @@ class HomeDetail extends React.Component {
   };
 
   render() {
-    const { home, history } = this.props;
+    const { history, home, contactPerson } = this.props;
     const {
       contacted,
       name,
@@ -76,67 +76,69 @@ class HomeDetail extends React.Component {
               onClick={() => this.setState({ showGallery: true })}
             />
           </div>
-          <Form className={styles.contactForm}>
-            <Header as="h3">Learn more about this property</Header>
-            <Form.Input
-              placeholder="Name"
-              name="name"
-              value={name}
-              onChange={this.handleChange}
-            />
-            {contactError && name === '' && (
-              <Label basic color="red" pointing className={styles.inputError}>
+          <div className={styles.contactAgent}>
+            <Form>
+              <Header as="h3">Learn more about the property</Header>
+              <Form.Input
+                placeholder="Name"
+                name="name"
+                value={name}
+                onChange={this.handleChange}
+              />
+              {contactError && name === '' && (
+                <Label basic color="red" pointing className={styles.inputError}>
                 Please enter a value
-              </Label>
-            )}
-            <Form.Input
-              placeholder="Email"
-              name="email"
-              value={email}
-              onChange={this.handleChange}
-            />
-            {contactError && email === '' && (
-              <Label basic color="red" pointing className={styles.inputError}>
-                Please enter a value
-              </Label>
-            )}
-            <Form.Input
-              placeholder="Phone"
-              name="phone"
-              value={phone}
-              onChange={this.handleChange}
-            />
-            {contactError && phone === '' && (
-              <Label basic color="red" pointing className={styles.inputError}>
-                Please enter a value
-              </Label>
-            )}
-            <TextArea
-              rows={2}
-              placeholder={`I'm interested in ${home.address}`}
-              name="message"
-              value={message}
-              onChange={this.handleChange}
-            />
-            {contactError && message === '' && (
-              <Label basic color="red" pointing>
-                Please enter a value
-              </Label>
-            )}
-            <Button
-              primary
-              fluid
-              disabled={contacted}
-              onClick={this.handleContactSubmit}
-            >
-              Contact Agent
-            </Button>
-            {contacted && (
-              <p className={styles.contacted}>
-                {`Thank you for your interest! Your message was sent to ${home.contactPerson}. Check your email for their reply.`}
-              </p>
-            )}
-          </Form>
+                </Label>
+              )}
+              <Form.Input
+                placeholder="Email"
+                name="email"
+                value={email}
+                onChange={this.handleChange}
+              />
+              {contactError && email === '' && (
+                <Label basic color="red" pointing className={styles.inputError}>
+                  Please enter a value
+                </Label>
+              )}
+              <Form.Input
+                placeholder="Phone"
+                name="phone"
+                value={phone}
+                onChange={this.handleChange}
+              />
+              {contactError && phone === '' && (
+                <Label basic color="red" pointing className={styles.inputError}>
+                  Please enter a value
+                </Label>
+              )}
+              <TextArea
+                rows={2}
+                placeholder={`I'm interested in ${home.address}`}
+                name="message"
+                value={message}
+                onChange={this.handleChange}
+              />
+              {contactError && message === '' && (
+                <Label basic color="red" pointing>
+                  Please enter a value
+                </Label>
+              )}
+              <Button
+                primary
+                fluid
+                disabled={contacted}
+                onClick={this.handleContactSubmit}
+              >
+                Contact Agent
+              </Button>
+              {contacted && (
+                <p className={styles.contacted}>
+                  {`Thank you for your interest! Your message was sent to ${contactPerson.name}. Check your email for their reply.`}
+                </p>
+              )}
+            </Form>
+          </div>
         </div>
         <div className={styles.details}>
           <div className={styles.allDetails}>
@@ -190,7 +192,7 @@ class HomeDetail extends React.Component {
             <p>
               <strong>Contact Person:</strong>
               {' '}
-              {home.contactPerson}
+              {contactPerson.name}
             </p>
             <p>
               <strong>Description:</strong>
@@ -229,17 +231,28 @@ class HomeDetail extends React.Component {
 HomeDetail.propTypes = {
   history: PropTypes.shape().isRequired,
   home: PropTypes.object,
+  contactPerson: PropTypes.object,
 };
 
 HomeDetail.defaultProps = {
   home: {},
+  contactPerson: {},
 };
 
 const mapStateToProps = (state, props) => {
-  const { homes } = state.home;
+  const {
+    home: { homes },
+    user: { users },
+  } = state;
+
   const id = parseInt(props.match.params.houseId, 10);
-  const home = homes.find((u) => u.id === id);
-  return { home };
+  const home = homes.find(u => u.id === id);
+  const contactPerson = users.find(u => u.id === home.contactPersonId);
+
+  return {
+    home,
+    contactPerson,
+  };
 };
 
 export default connect(mapStateToProps)(HomeDetail);

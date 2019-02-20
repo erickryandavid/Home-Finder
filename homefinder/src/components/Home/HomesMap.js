@@ -1,5 +1,5 @@
-import PropTypes from 'prop-types';
 import React from 'react';
+import PropTypes from 'prop-types';
 import { Label } from 'semantic-ui-react';
 import GoogleMapReact from 'google-map-react';
 
