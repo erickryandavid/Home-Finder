@@ -232,4 +232,28 @@
     height: 300px !important;
     margin-bottom: 12px;
   }
+
+  .homeReview {
+    width: 50% !important;
+
+    .homeField {
+      display: flex !important;
+      margin-bottom: 8px !important;
+  
+      .label {
+        width: 30%;
+        text-align: right;
+        font-weight: bold;
+      }
+
+      .value {
+        width: 70%;
+        padding-left: 100px;
+      }
+
+      .type {
+        text-transform: capitalize;
+      }
+    }
+  }
 }

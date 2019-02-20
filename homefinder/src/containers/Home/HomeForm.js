@@ -2,6 +2,7 @@
 /* eslint-disable jsx-a11y/label-has-for */
 
 import React from 'react';
+import classNames from 'classnames';
 import PropTypes from 'prop-types';
 import ImageUploader from 'react-images-upload';
 import { connect } from 'react-redux';
@@ -16,7 +17,7 @@ const steps = [
   { title: 'Property Details', icon: 'home' },
   { title: 'Photos', icon: 'photo' },
   { title: 'Location', icon: 'map marker alternate' },
-  { title: 'Contact Details', icon: 'phone' },
+  { title: 'Review', icon: 'file' },
 ];
 
 class HomeForm extends React.Component {
@@ -26,7 +27,6 @@ class HomeForm extends React.Component {
     this.state = {
       activeStep: 0,
       type: propertyTypes[0].value,
-      title: '',
       description: '',
       price: 0,
       bedrooms: 0,
@@ -70,9 +70,10 @@ class HomeForm extends React.Component {
   };
 
   handleSubmit = () => {
-    const { addHome } = this.props;
+    const { addHome, user } = this.props;
     const homeData = {
       ...this.state,
+      contactPersonId: parseInt(user.id, 10),
       bedrooms: parseInt(this.state.bedrooms, 10),
       bathrooms: parseInt(this.state.bathrooms, 10),
       floors: parseInt(this.state.floors, 10),
@@ -83,12 +84,12 @@ class HomeForm extends React.Component {
       longitude: parseFloat(this.state.longitude),
       pictures: [
         {
-          original: 'https://ap.rdcpix.com/913651266/96bb300a152477ce6324496e6ab64421l-m0xd-w1020_h770_q80.jpg',
-          thumbnail: 'https://ap.rdcpix.com/913651266/96bb300a152477ce6324496e6ab64421l-m0xd-w1020_h770_q80.jpg',
+          original: 'https://ap.rdcpix.com/267513272/dbc623fb07abf8893d1a44d84b0bb458l-m0xd-w1020_h770_q80.jpg',
+          thumbnail: 'https://ap.rdcpix.com/267513272/dbc623fb07abf8893d1a44d84b0bb458l-m0xd-w1020_h770_q80.jpg',
         },
         {
-          original: 'https://ap.rdcpix.com/259764103/96bb300a152477ce6324496e6ab64421l-m1xd-w1020_h770_q80.jpg',
-          thumbnail: 'https://ap.rdcpix.com/259764103/96bb300a152477ce6324496e6ab64421l-m1xd-w1020_h770_q80.jpg',
+          original: 'https://ap.rdcpix.com/97237974/dbc623fb07abf8893d1a44d84b0bb458l-m1xd-w1020_h770_q80.jpg',
+          thumbnail: 'https://ap.rdcpix.com/97237974/dbc623fb07abf8893d1a44d84b0bb458l-m1xd-w1020_h770_q80.jpg',
         },
       ],
     };
@@ -119,7 +120,6 @@ class HomeForm extends React.Component {
     const {
       activeStep,
       type,
-      title,
       description,
       price,
       bedrooms,
@@ -136,13 +136,6 @@ class HomeForm extends React.Component {
           label="Property Type"
           options={propertyTypes}
           value={type}
-          onChange={this.handleChange}
-        />
-        <Form.Input
-          name="title"
-          label="Title"
-          placeholder="e.g. RFO Condo unit at Building X"
-          value={title}
           onChange={this.handleChange}
         />
         <Form.TextArea
@@ -324,33 +317,77 @@ class HomeForm extends React.Component {
     );
   };
 
-  renderContactDetails = () => {
-    const { activeStep, contactPerson, contactEmail, contactNumber } = this.state;
+  renderReview = () => {
+    const {
+      activeStep,
+      type,
+      description,
+      price,
+      bedrooms,
+      bathrooms,
+      floors,
+      floorArea,
+      lotArea,
+      province,
+      city,
+      address,
+      latitude,
+      longitude,
+    } = this.state;
     return (
-      <Form className={activeStep !== 3 ? styles.hidden : ''}>
-        <Form.Input
-          name="contactPerson"
-          label="Full Name"
-          value={contactPerson}
-          onChange={this.handleChange}
-        />
-        <Form.Input
-          name="contactEmail"
-          label="Email Address"
-          type="email"
-          value={contactEmail}
-          onChange={this.handleChange}
-        />
-        <Form.Field>
-          <label>Mobile Number</label>
-          <Input
-            name="contactNumber"
-            type="number"
-            value={contactNumber}
-            label={{ basic: true, content: '+63' }}
-            onChange={this.handleChange}
-          />
-        </Form.Field>
+      <div className={classNames(styles.homeReview, activeStep !== 3 ? styles.hidden : '')}>
+        <div className={styles.homeField}>
+          <div className={styles.label}>Property Type:</div>
+          <div className={classNames(styles.value, styles.type)}>{type}</div>
+        </div>
+        <div className={styles.homeField}>
+          <div className={styles.label}>Description:</div>
+          <div className={styles.value}>{description}</div>
+        </div>
+        <div className={styles.homeField}>
+          <div className={styles.label}>Price:</div>
+          <div className={styles.value}>{`PHP ${price}`}</div>
+        </div>
+        <div className={styles.homeField}>
+          <div className={styles.label}>Bedrooms:</div>
+          <div className={styles.value}>{bedrooms}</div>
+        </div>
+        <div className={styles.homeField}>
+          <div className={styles.label}>Bathrooms:</div>
+          <div className={styles.value}>{bathrooms}</div>
+        </div>
+        <div className={styles.homeField}>
+          <div className={styles.label}>Floors:</div>
+          <div className={styles.value}>{floors}</div>
+        </div>
+        <div className={styles.homeField}>
+          <div className={styles.label}>Floor Area:</div>
+          <div className={styles.value}>{`${floorArea} sqm`}</div>
+        </div>
+        <div className={styles.homeField}>
+          <div className={styles.label}>Lot Area:</div>
+          <div className={styles.value}>{`${lotArea} sqm`}</div>
+        </div>
+        <div className={styles.homeField}>
+          <div className={styles.label}>Province:</div>
+          <div className={styles.value}>{province}</div>
+        </div>
+        <div className={styles.homeField}>
+          <div className={styles.label}>City:</div>
+          <div className={styles.value}>{city}</div>
+        </div>
+        <div className={styles.homeField}>
+          <div className={styles.label}>Address:</div>
+          <div className={styles.value}>{address}</div>
+        </div>
+        <div className={styles.homeField}>
+          <div className={styles.label}>Latitude:</div>
+          <div className={styles.value}>{`${latitude} degrees`}</div>
+        </div>
+        <div className={styles.homeField}>
+          <div className={styles.label}>Longitude:</div>
+          <div className={styles.value}>{`${longitude} degrees`}</div>
+        </div>
         <Button
           floated="left"
           onClick={this.handleLocationStep}
@@ -364,7 +401,7 @@ class HomeForm extends React.Component {
         >
           Submit
         </Button>
-      </Form>
+      </div>
     );
   };
 
@@ -376,7 +413,7 @@ class HomeForm extends React.Component {
         {this.renderPropertyDetails()}
         {this.renderPhotosUpload()}
         {this.renderLocation()}
-        {this.renderContactDetails()}
+        {this.renderReview()}
       </div>
     );
   }
